@@ -13,12 +13,13 @@
  * These MUST equal the broker's `GROK_PREVIEW_CLIENT_ID` /
  * `GROK_PREVIEW_CLIENT_SECRET` (set in the broker's Vercel env; the broker stores
  * only the secret's `base64url(SHA-256)` hash). This is a dedicated, low-privilege
- * client (preview-only, `*.grok-sandbox.com`) — rotate it by regenerating the
- * broker env var and this constant together.
+ * client (preview-only, `*.grok-sandbox.com`). Supply the secret through the
+ * GROK_PREVIEW_CLIENT_SECRET environment variable; never hardcode it here.
  */
 export const PREVIEW_CLIENT_ID = "grok_preview";
-export const PREVIEW_CLIENT_SECRET =
-  "8bcdb7fc5a33874ad933ca568918d5790388a0795e44c4d1dea691f801b17ec5";
+// Read from the environment so the secret is never committed. Without it,
+// preview sign-in is off (authConfigured stays false unless GROK_AUTH_* is set).
+export const PREVIEW_CLIENT_SECRET = process.env.GROK_PREVIEW_CLIENT_SECRET?.trim() ?? "";
 
 /** The shared auth broker issuer (OIDC discovery lives under it). */
 export const GROK_ISSUER_DEFAULT = "https://auth.grok.me";
